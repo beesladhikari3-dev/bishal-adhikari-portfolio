@@ -1,0 +1,11 @@
+NETLIFY FORM + THANK-YOU PAGE DEPLOYMENT
+
+1. Extract this ZIP. Upload the CONTENTS of this folder to the SAME Netlify site connected to adhikari-bishal.com.np.
+2. index.html and thank-you.html must be at the top level of the published folder (not inside an extra nested folder).
+3. In Netlify, open the site's Forms tab/settings and make sure form detection is enabled.
+4. Trigger a NEW production deploy after enabling form detection. Netlify scans the deployed HTML to register forms.
+5. After deploy, check Forms: a form named 'contact' should appear.
+6. Submit a test enquiry from the live website. Netlify should accept the POST and redirect to /thank-you.html.
+7. Configure email notifications in Netlify Forms if you want an email alert for each submission. Submissions are visible in the Forms dashboard.
+
+IMPORTANT: Do not test by opening index.html directly from your computer (file://). Test only on the published https:// domain.

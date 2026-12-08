@@ -1,0 +1,39 @@
+HOW TO EDIT YOUR WEBSITE TEXT YOURSELF
+======================================
+
+TOOLS: Install the free "Visual Studio Code" editor. (Optional: install the "Live Server" extension, then right-click index.html > "Open with Live Server" to see changes instantly.)
+
+STEPS
+1. Open VS Code > File > Open Folder > choose this website folder.
+2. Click the file you want (index.html or about.html).
+3. Press Ctrl+F and type a few words of the text you want to change.
+4. Change ONLY the words between the tags. Example:
+      <h2>Hi, I'm Bishal Adhikari</h2>
+   Edit the words, but never delete the < > symbols or the closing tag (</h2>).
+5. Press Ctrl+S to save. Refresh the browser to see the change.
+   If something breaks, press Ctrl+Z to undo.
+
+WHICH FILE HOLDS WHAT
+- config.js    : WhatsApp number, email and name (used on every page). Change it here once.
+- about.html   : the About Me page. Look for the comment lines like
+                 <!-- ============ MY STORY ... ============ --> above each block.
+- index.html   : Home page (hero text, services, blog, contact form).
+- style.css    : colours, fonts and layout. Colours are at the top (--orange, --navy).
+- photo.png    : your main portrait. Replace it with another PNG of the same name.
+- second-photo.jpeg : the workspace image in the About section. Replace it with another JPEG using the same name.
+
+COMMON CHANGES (use Ctrl+F)
+- Big name on home page ........ search:  Hey, I
+- Tagline under name ........... search:  Passionately
+- About Me page title .......... search:  <h1>About Me</h1>   (about.html)
+- Your story paragraphs ........ search:  I’m an ERP support intern   (about.html)
+- Service cards ................ search:  Services I   (index.html)
+- Blog posts ................... search:  Latest from my   (index.html)
+- Phone number shown on page ... search:  +977-9768337678   (index.html, about.html)
+- Email shown on page .......... search:  beesladhikari3@gmail.com  (index.html, about.html)
+  TIP: to change something everywhere at once, press Ctrl+Shift+H (Replace in Files).
+- Facebook / LinkedIn links .... search:  href="#"   and replace # with your full profile link
+- Orange colour ................ style.css, first lines:  --orange:#FF9340
+
+AFTER EDITING
+Upload all files again to your hosting (Netlify / GitHub Pages) so the live site updates.

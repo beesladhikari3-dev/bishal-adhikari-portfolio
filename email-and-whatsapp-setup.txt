@@ -1,0 +1,23 @@
+BISHAL ADHIKARI — CONTACT SETUP
+
+WHATSAPP
+- The navigation WhatsApp button, floating WhatsApp icon, Say Hi button and Send on WhatsApp button use +977 9768337678. The separate Call link uses +977 9740555765.
+- The link opens WhatsApp with a pre-filled message. The visitor must press Send in WhatsApp.
+- This does not automatically send a WhatsApp alert to you when someone submits the website form. Automatic WhatsApp alerts require a separate WhatsApp Business API integration.
+
+EMAIL ENQUIRY NOTIFICATIONS (GMAIL)
+The website form is a Netlify Form named “contact”. The HTML is prepared for Netlify Forms and includes a visitor email field so you can reply to the sender. To receive an email in your Gmail inbox, enable the notification in Netlify: 
+
+1. Sign in to Netlify and open the site/project connected to adhikari-bishal.com.np.
+2. Open Forms → Submission notifications.
+3. Select Add notification → Email notification.
+4. Select the “contact” form (or all forms if preferred).
+5. Enter this recipient: beesladhikari3@gmail.com
+6. Save. If Netlify marks the address as pending confirmation, open Gmail and click Confirm in the message Netlify sends. Notifications will not arrive until the recipient is confirmed.
+7. Submit a test enquiry from the live website and check Gmail Inbox and Spam.
+
+IMPORTANT
+- A new production deploy is required after replacing the site files so Netlify can detect the updated form fields.
+- Email notifications are not switched on just by editing HTML; the notification must be created in the Netlify dashboard.
+- Netlify sends notifications for verified submissions.
+- The form submission itself should redirect to /thank-you.html after Netlify accepts it.

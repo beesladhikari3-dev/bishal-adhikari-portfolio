@@ -1,0 +1,30 @@
+NETLIFY REDEPLOY INSTRUCTIONS
+
+1. Extract this ZIP file on your computer.
+2. Open the extracted folder. It should contain index.html, about.html, style.css, config.js, photo.png, and other files together.
+3. In Netlify, open the EXISTING project named adhikari-bishal.com.np (the project that has your custom domain).
+4. Open Deploys.
+5. Drag the extracted website folder (the folder containing index.html directly inside it) into the manual deploy area.
+6. Wait until Netlify says Published.
+7. Test https://adhikari-bishal.com.np/
+
+IMPORTANT:
+- Do not upload to the separate bucolic-taffy project; your custom domain is connected to the adhikari-bishal.com.np project.
+- Do not upload the ZIP file itself if Netlify asks for a folder. Extract it first.
+- Do not change DNS/nameservers again; your custom domain already reaches Netlify.
+- If you still see an old version, hard refresh with Ctrl+Shift+R.
+
+
+FORM SUCCESS PAGE CHECK
+- This package includes thank-you.html at the same top level as index.html.
+- When deploying, open the extracted folder and upload the CONTENTS of the folder (or the folder whose immediate contents include index.html and thank-you.html).
+- Do not upload only index.html, and do not leave the website files one extra folder level deep.
+- After deployment, test https://adhikari-bishal.com.np/thank-you.html directly. It should show the Thank You page, not a 404.
+
+
+WELCOME SCREEN + CONTACT FORM TEST
+- The homepage now opens with a welcome screen. Visitors click “Explore My Portfolio” to enter the website.
+- The contact form submits to Netlify Forms and redirects to /thank-you.html only after Netlify accepts the submission.
+- Deploy the complete contents of this folder. Keep index.html, thank-you.html, style.css, config.js, photo.png and second-photo.jpeg together at the site root.
+- After publishing, test https://adhikari-bishal.com.np/thank-you.html directly, then submit a real test enquiry.
+- In Netlify, open Forms and confirm the “contact” form appears. Configure an email notification there if you want an email when a visitor submits an enquiry.

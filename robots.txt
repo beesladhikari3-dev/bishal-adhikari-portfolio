@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adhikari-bishal.com.np/sitemap.xml

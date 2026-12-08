@@ -1,0 +1,34 @@
+CONTACT FORM AND WHATSAPP SETUP
+
+WHAT THE WEBSITE NOW DOES
+- The homepage "Say Hi!" button opens a WhatsApp chat to the number in config.js with a pre-filled greeting.
+- The floating WhatsApp button and "Send on WhatsApp" button open a WhatsApp chat with the visitor's message pre-filled. The visitor must press Send.
+- The contact form submits to Netlify Forms. Netlify can email you whenever a visitor submits the form, after you enable an email notification below.
+
+ENABLE EMAIL NOTIFICATIONS IN NETLIFY
+1. Deploy this extracted website folder to your EXISTING Netlify project: adhikari-bishal.com.np.
+2. Open the project dashboard.
+3. Open Forms (or Forms under project navigation).
+4. Confirm that a form named "contact" appears after the first form submission/deploy detection.
+5. Open form notifications / Form notifications.
+6. Add an email notification and enter the email address where you want to receive enquiries.
+7. Save the notification. Test by submitting the website contact form.
+
+IMPORTANT LIMITATIONS
+- A website cannot silently send a WhatsApp message to your number using an ordinary wa.me link. Visitors must press Send in WhatsApp.
+- Automatic WhatsApp alerts to you require a WhatsApp Business Platform/API provider and additional setup.
+- The email notification is sent by Netlify after the visitor submits the website form; it is not sent merely because someone clicks "Say Hi!".
+- Confirm the phone and email in config.js before publishing. Current values are the ones already present in your existing website configuration.
+
+REDEPLOY
+1. Extract the ZIP.
+2. Upload the extracted folder containing index.html, style.css, config.js, photo.png, and thank-you.html to the existing Netlify project named adhikari-bishal.com.np.
+3. Wait for Published, then test the contact form.
+
+CONTACT NUMBERS
+- WhatsApp: +977 9768337678
+- Call: +977 9740555765
+- Both numbers are configured separately in config.js.
+
+
+WhatsApp enquiry button: it copies the visitor name, optional email, optional phone, and full message into a prefilled WhatsApp chat. The visitor must press Send in WhatsApp; websites cannot send WhatsApp messages automatically. The animated Say Hi button scrolls to the enquiry form.
