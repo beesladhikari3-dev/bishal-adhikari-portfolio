@@ -427,7 +427,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.work-card,.skill-cloud span,.linkedin-head{transition:none}}
 </style>
 
-</head>
+<style>\n#form[hidden], #enquiry-thank-you[hidden] { display: none !important; }\n</style>\n</head>
 <body>
 
 <!-- First-visit welcome screen: visitors enter the portfolio using the button. -->
@@ -617,7 +617,6 @@ html{scroll-behavior:smooth}
     </div>
     <form id="form" name="contact" method="POST" action="https://formsubmit.co/beesladhikari3@gmail.com" accept-charset="UTF-8">
       <input type="hidden" name="_subject" value="New portfolio enquiry — Bishal Adhikari">
-      <input type="hidden" name="_next" value="https://adhikari-bishal.com.np/?submitted=true">
       <input type="hidden" name="_template" value="table">
       <div class="two">
         <div><label for="n">Your name</label><input id="n" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required></div>
@@ -772,43 +771,37 @@ document.getElementById("yr").textContent = new Date().getFullYear();
   });
 })();
 
-/* Enquiry submission: FormSubmit AJAX, with inline confirmation and SMS option. */
+/* Enquiry submission: confirm delivery before displaying the thank-you page. */
 (function () {
   var form = document.getElementById("form");
   var note = document.getElementById("note");
   var submit = document.getElementById("send-form");
   if (!form || !submit) return;
   var busy = false;
-  var panel = document.createElement("div");
-  panel.hidden = true;
-  panel.setAttribute("role", "status");
-  panel.style.cssText = "margin:16px 0;padding:16px;border:1px solid #2e9d68;border-radius:12px;background:#eaf8f0;color:#17643e;";
-  var title = document.createElement("strong");
-  title.textContent = "Thank you for your enquiry!";
-  panel.appendChild(title);
-  var detail = document.createElement("p");
-  detail.textContent = "Your enquiry has been submitted successfully. I will get back to you as soon as possible.";
-  panel.appendChild(detail);
-  var sms = document.createElement("a");
-  sms.className = "btn";
-  sms.textContent = "Send a quick SMS";
-  sms.style.cssText = "display:inline-block;margin-top:8px;";
-  panel.appendChild(sms);
-  form.appendChild(panel);
+  var thanks = document.createElement("section");
+  thanks.id = "enquiry-thank-you";
+  thanks.hidden = true;
+  thanks.setAttribute("role", "status");
+  thanks.style.cssText = "min-height:65vh;text-align:center;padding:32px 16px;";
+  thanks.innerHTML = '<div style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 1.5rem;background:#e6f7ed;color:#16834a;font-size:2.5rem;font-weight:800">✓</div><p style="color:#e58a28;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Message received</p><h2>Thank you for your enquiry!</h2><p>Your message has been submitted successfully. I appreciate you reaching out and will get back to you as soon as possible.</p><button class="btn solid" type="button" id="return-home">Return to homepage</button>';
+  form.parentNode.insertBefore(thanks, form);
+  thanks.querySelector("#return-home").addEventListener("click", function () {
+    thanks.hidden = true;
+    form.hidden = false;
+    document.getElementById("home")?.scrollIntoView({behavior:"smooth"});
+  });
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (busy || !form.reportValidity()) return;
     busy = true;
-    panel.hidden = true;
     submit.disabled = true;
     submit.textContent = "Submitting…";
     if (note) note.textContent = "Sending your enquiry…";
-    var data = new FormData(form);
     var payload = {};
-    data.forEach(function (value, key) { payload[key] = value; });
+    new FormData(form).forEach(function (value, key) { payload[key] = value; });
     payload._captcha = "false";
     var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 30000);
+    var timer = setTimeout(function () { controller.abort(); }, 20000);
     try {
       var response = await fetch(form.action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/"), {
         method: "POST",
@@ -817,16 +810,13 @@ document.getElementById("yr").textContent = new Date().getFullYear();
         signal: controller.signal
       });
       var result = await response.json();
-      if (!response.ok || !(result.success === true || result.success === "true")) {
-        throw new Error("Submission not confirmed");
-      }
-      sms.href = "sms:+" + CONFIG.call + "?body=" + encodeURIComponent("Hi, I just submitted a portfolio enquiry. My name is " + payload.name + ".");
+      if (!response.ok || !(result.success === true || result.success === "true")) throw new Error("Submission not confirmed");
       form.reset();
-      panel.hidden = false;
-      if (note) note.textContent = "Enquiry sent. You can also send a quick SMS below.";
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.scrollIntoView({behavior:"smooth", block:"center"});
     } catch (error) {
-      if (note) note.textContent = "Could not confirm delivery. Please try again or use Send on WhatsApp. If your connection timed out, check before resending.";
+      if (note) note.textContent = "Delivery could not be confirmed. Please check your connection and try again, or use WhatsApp. If the request timed out, check before resending.";
     } finally {
       clearTimeout(timer);
       busy = false;
@@ -835,7 +825,6 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     }
   });
 })();
-
 </script>
 <!-- Portfolio assistant: local mode on static hosting; live mode on Vercel with /api/chat -->
 <style>
